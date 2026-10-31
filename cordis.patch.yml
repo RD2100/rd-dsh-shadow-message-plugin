@@ -1,0 +1,10 @@
+# Profile-level relay row. The empty session ID is deliberate: no current shadow
+# Session ID could be verified, so relay registration must remain fail-closed.
+- insert:
+    - id: shadow-message-bridge
+      name: 'dsh-plugin-shadow-bridge'
+      config:
+        # Set this only after explicitly identifying the intended shadow Session.
+        shadowSessionId: ''
+        # Keep this aligned with the shadow workspace on this machine.
+        shadowDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:os').homedir(), 'dsh-shadow')

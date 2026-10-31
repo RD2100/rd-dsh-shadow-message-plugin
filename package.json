@@ -1,0 +1,40 @@
+{
+  "name": "dsh-plugin-shadow-bridge",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Relay explicitly approved messages from a root project Session to one configured shadow Session",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "shadow",
+    "relay"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./cordis.patch.yml"
+      ]
+    }
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "tests"
+  ],
+  "scripts": {
+    "test": "node --import ./tests/loader-hook.mjs tests/run.mjs"
+  }
+}
