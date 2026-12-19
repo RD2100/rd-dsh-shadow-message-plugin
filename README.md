@@ -43,3 +43,11 @@ stable message ID 绑定 caller、callId、目标、当前 tool-call event ident
 ## 状态
 
 该包尚未部署。profile row 的存在本身不等于 owner 同意修改 profile；部署、填写真实 session ID、同步 profile 或重启 DSH 均不属于本次独立插件包修复的范围。
+
+---
+
+## 项目导航
+
+- [智能体接手说明](AGENTS.md)
+- [文档地图与当前待办](docs/README.md)
+- [历史归档与往期参考](docs/archive/README.md)
