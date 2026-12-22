@@ -32,3 +32,10 @@ Controlled, approval-gated cross-session messaging plugin for DSH
 ## 本仓特别约束
 
 - 本仓是受审批门控的跨会话消息插件；一次性审批只授权当条 relay，不扩展后续动作；未部署不代表 profile 已授权变更。
+
+## 入口、时间线与资料索引（2026-12-22 加）
+
+- 先读 `README.md` 顶部：定位、现在、入口。
+- 来龙去脉读 `docs/时间线.md`；要原始证据查 `docs/资料索引.md`。
+- 发布、重大 bug / 安全修复、关键决策、范围变化之后：在 `docs/时间线.md` 追加一行（日期 / 做了什么 / 为什么 / 结果 / 证据），并改 `README.md` 的「现在」。
+- 旧文档被取代时，在开头加一行「历史资料，以 README/时间线为准」，原文不删。
