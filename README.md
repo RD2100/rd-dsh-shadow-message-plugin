@@ -1,5 +1,25 @@
 # dsh-plugin-shadow-bridge
 
+## 定位
+
+- 为什么做：普通项目根会话向影子会话（shadow Session）转发消息时，缺少受控通道；本插件要求每条消息都经 DSH 真实的一次性审批，`shadowSessionId` 未配置、调用方不符合范围或审批不可用时一律拒绝发送。
+- 给谁用：DSH 宿主上的操作者与维护者，以及需要向影子会话 relay 消息的普通 root project Session；启用前须在 profile 中显式填写 `shadowSessionId` 与 `shadowDir`。
+- 什么算做成：`npm test`（fake host 本地合约测试）通过，且在确认唯一的影子主会话 ID 并显式配置后完成真实宿主验收（可受控 relay、异常全部 fail closed）。当前 fake host 测试通过，真实宿主验收尚未进行（待确认）。
+- 不做什么：不部署、不安装、不修改任何 profile 或默认配置；不做广播、任务派发队列或任意 session ID 路由；不把 shadow 的回复当作原始用户指令；接收回执不等于人类授权，一次性审批不扩展到后续消息、其他目标或 shadow 自主动作。
+
+## 现在
+
+- 状态：维护 / v0.1.0 独立插件包，fake host 合约测试通过；尚未部署，未做真实宿主验收。
+- 下一步：确认唯一的 shadow 主会话 ID 后，在 profile 显式填写 `shadowSessionId` 与 `shadowDir`，再做真实宿主验收。
+- 已知坑：不能从历史存档、当前调用者 ID 或名字推导 `shadowSessionId`，留空时入口必须不注册 relay 工具；`callId` 可跨调用重用，无法唯一定位当前 tool-call event 时 fail closed；waiting approval、待答 `ask_user_question`、pending inbox、archive、busy session 等无法证明可接收的状态一律拒绝；无 durable evidence 的 unknown 结果只在当前插件进程内保留，进程崩溃或历史裁剪后无法证明是否送达。
+
+## 入口
+
+- 时间线：[docs/时间线.md](docs/时间线.md)
+- 资料索引：[docs/资料索引.md](docs/资料索引.md)
+- 运行/验证：`npm test`（要求 Node.js `>=22.19`，无 runtime dependency；为 fake host 合约测试，不是 DSH 宿主集成验收）
+- 关键文档：[AGENTS.md](AGENTS.md)、[docs/README.md](docs/README.md)、[docs/archive/README.md](docs/archive/README.md)、`lib/index.js`（工具公开定义）
+
 ## 项目概述
 
 dsh-plugin-shadow-bridge 是面向 DSH 的消息桥插件。普通项目根会话向指定影子会话转发消息时，每条消息均需经过一次性审批；当 `shadowSessionId` 未配置、调用方不符合范围或审批不可用时，插件拒绝发送。
